@@ -9,13 +9,13 @@
 <meta property="og:url" content="https://ovod.onrender.com">
 <meta property="og:title" content="OVOD Visuals - Visual Content for Heavy Music">
 <meta property="og:description" content="Концертные визуалы, промо-ролики и лирик-видео для тяжёлой музыки. Смотри работы.">
-<meta property="og:image" content="https://ovod.onrender.com/Logo.png">
+<meta property="og:image" content="https://ovod.onrender.com/Logo.jpg">
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="OVOD Visuals">
 <meta name="twitter:description" content="Visual content studio for heavy music">
-<meta name="twitter:image" content="https://ovod.onrender.com/Logo.png">
-<link rel="icon" type="image/png" href="pic.png">
-<link rel="apple-touch-icon" href="pic.png">
+<meta name="twitter:image" content="https://ovod.onrender.com/Logo.jpg">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link href="https://fonts.cdnfonts.com/css/lodeh" rel="stylesheet">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Share+Tech+Mono&display=swap" rel="stylesheet">
@@ -355,6 +355,11 @@ section { padding: 96px 6vw; position: relative; }
 }
 .svc-p { font-size: 13px; color: rgba(255,255,255,.45); line-height: 1.7; font-weight: 400; }
 .svc-cta { background: #0a0a0a; display: flex; flex-direction: column; justify-content: center; }
+/* 4 услуги в ряд, CTA - полоса на всю ширину под ними */
+.svc-grid { grid-template-columns: repeat(4, 1fr); }
+.svc-cta { grid-column: 1 / -1; flex-direction: row; justify-content: flex-start; flex-wrap: wrap; align-items: center; gap: 8px 32px; }
+.svc-cta .svc-tag { width: 100%; }
+.svc-cta .svc-h { margin-bottom: 0 !important; }
 
 /* ──────────────────
    WORKS - DARK
@@ -495,12 +500,31 @@ section { padding: 96px 6vw; position: relative; }
 }
 .wvid-btn.active, .wvid-btn:hover { border-color: var(--red); color: #fff; }
 
-@keyframes wvid-hint {
-  0%,100% { border-color: var(--red); box-shadow: none; }
-  50%      { border-color: var(--red); box-shadow: 0 0 12px rgba(196,43,30,.75), inset 0 0 8px rgba(196,43,30,.2); }
+/* Ненавязчивая подсказка: неактивные вкладки по очереди мягко подсвечиваются,
+   пока посетитель не переключится на другую вкладку */
+.wvid-btn { position: relative; overflow: hidden; }
+@keyframes wvid-nudge {
+  0%, 60%, 100% { border-color: #222; color: #555; }
+  25%           { border-color: rgba(196,43,30,.55); color: #aaa; }
 }
-.wvidlist.hinting .wvid-btn.active {
-  animation: wvid-hint .55s ease 0s 3;
+@keyframes wvid-shine {
+  0%        { transform: translateX(-110%); }
+  45%, 100% { transform: translateX(110%); }
+}
+.wvidlist.has-multi:not(.explored) .wvid-btn:not(.active) {
+  animation: wvid-nudge 3.6s ease-in-out infinite;
+  animation-delay: calc(1.2s + var(--i, 0) * .35s);
+}
+.wvidlist.has-multi:not(.explored) .wvid-btn:not(.active)::after {
+  content: ''; position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(100deg, transparent 30%, rgba(255,255,255,.07) 50%, transparent 70%);
+  transform: translateX(-110%);
+  animation: wvid-shine 3.6s ease-in-out infinite;
+  animation-delay: calc(1.2s + var(--i, 0) * .35s);
+}
+.wvidlist.has-multi:not(.explored) .wvid-btn:not(.active):hover { animation: none; }
+@media (prefers-reduced-motion: reduce) {
+  .wvidlist .wvid-btn, .wvidlist .wvid-btn::after { animation: none !important; }
 }
 
 .wdots {
@@ -562,7 +586,7 @@ section { padding: 96px 6vw; position: relative; }
 .about-p { font-size: 16px; color: rgba(255,255,255,.52); line-height: 1.85; margin-bottom: 20px; font-weight: 400; }
 .about-p.lead { font-size: 18px; color: rgba(255,255,255,.82); line-height: 1.72; margin-bottom: 28px; font-weight: 400; }
 
-.stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: var(--dk-brd); margin-top: 48px; border: 1px solid var(--dk-brd); }
+.stats { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1px; background: var(--dk-brd); margin-top: 48px; border: 1px solid var(--dk-brd); }
 .stat { background: var(--dk-surf); padding: 22px 16px; }
 .stat-n {
   font-family: var(--f-body); font-weight: 800; font-size: 36px;
@@ -727,6 +751,7 @@ footer {
   .nav-links a { font-size: 13px; }
   .burger { display: flex; z-index: 203; }
   #nav { z-index: 204; }
+  #nav.scrolled { background: rgba(0,0,0,.94); }
 
   /* ── герой ── */
   #hero {
@@ -842,7 +867,7 @@ footer {
 <!-- ── NAV ── -->
 <nav id="nav">
   <a href="#" class="nav-brand">
-    <img src="pic.png" alt="" class="nav-icon">
+    <img src="pic.webp" alt="" class="nav-icon">
     <span class="nav-wordmark">Ovod</span>
   </a>
   <div class="burger" id="burger" onclick="toggleMenu()">
@@ -866,7 +891,7 @@ footer {
   <div class="hero-watermark">OV</div>
 
   <div class="hero-logo3d-wrap">
-    <img id="hero-logo3d" src="Logo2.png" alt="">
+    <img id="hero-logo3d" src="Logo2.webp" alt="">
   </div>
 
   <div class="hero-content">
@@ -895,7 +920,7 @@ footer {
     </div>
   </div>
 
-  <img class="hero-wheel" src="wheel.png" alt="">
+  <img class="hero-wheel" src="wheel.webp" alt="">
 
   <div class="scroll-ind">
     <span>scroll</span>
@@ -919,7 +944,7 @@ footer {
         <div class="wtag"><span class="ru">Концертный виджеинг</span><span class="en">Concert VJ</span></div>
         <div>
           <div class="wt">Live Visuals</div>
-          <p class="wdesc"><span class="ru">35 минут живого генеративного контента, упакованных в концентрат чистого драйва</span><span class="en">35 minutes of live generative content - packed into a blast of pure drive</span></p>
+          <p class="wdesc"><span class="ru">35 минут генеративного лайва в минутном шоуриле</span><span class="en">35 minutes of generative live visuals in a one-minute reel</span></p>
         </div>
       </div>
       <div class="wplay"><div class="play-btn"></div></div>
@@ -932,7 +957,7 @@ footer {
         <div class="wtag"><span class="ru">Фестиваль / Визуал</span><span class="en">Festival / Visuals</span></div>
         <div>
           <div class="wt"><span class="ru">Костры:<br>Визуал</span><span class="en">Kostry:<br>Visuals</span></div>
-          <p class="wdesc"><span class="ru">Видеоэкосистема для главных экранов масштабного фестиваля</span><span class="en">Video ecosystem for the main screens of a large-scale festival</span></p>
+          <p class="wdesc"><span class="ru">Визуал для главных экранов фестиваля</span><span class="en">Visuals for the festival main screens</span></p>
         </div>
       </div>
       <div class="wplay"><div class="play-btn"></div></div>
@@ -945,7 +970,7 @@ footer {
         <div class="wtag"><span class="ru">Концертное промо</span><span class="en">Concert Promo</span></div>
         <div>
           <div class="wt">Countdown</div>
-          <p class="wdesc"><span class="ru">Серия FOMO-роликов: «2 дня» → «Завтра» → «Сегодня» - финальный пуш продаж</span><span class="en">FOMO clip series: "2 days" → "Tomorrow" → "Tonight" - the final ticket push</span></p>
+          <p class="wdesc"><span class="ru">«2 дня» → «Завтра» → «Сегодня» - финальный пуш билетов</span><span class="en">"2 days" → "Tomorrow" → "Tonight" - the final ticket push</span></p>
         </div>
       </div>
       <div class="wplay"><div class="play-btn"></div></div>
@@ -958,7 +983,7 @@ footer {
         <div class="wtag"><span class="ru">Lyric Promo / Синглы</span><span class="en">Lyric Promo / Singles</span></div>
         <div>
           <div class="wt">Lyric<br>Promo</div>
-          <p class="wdesc"><span class="ru">Серия из 4 динамичных вертикальных видео с кинетической типографикой под релиз сингла</span><span class="en">4 dynamic vertical videos with kinetic typography for a single release</span></p>
+          <p class="wdesc"><span class="ru">4 вертикальных ролика с кинетической типографикой под сингл</span><span class="en">4 vertical clips with kinetic typography for a single</span></p>
         </div>
       </div>
       <div class="wplay"><div class="play-btn"></div></div>
@@ -971,7 +996,7 @@ footer {
         <div class="wtag"><span class="ru">Фестиваль / Анонс</span><span class="en">Festival / Announcement</span></div>
         <div>
           <div class="wt"><span class="ru">Костры:<br>Анонс</span><span class="en">Kostry:<br>Announcement</span></div>
-          <p class="wdesc"><span class="ru">Главное тизер-видео для старта рекламной кампании фестиваля</span><span class="en">The key teaser to kick off the festival's advertising campaign</span></p>
+          <p class="wdesc"><span class="ru">Главный тизер рекламной кампании фестиваля</span><span class="en">The lead teaser for the festival campaign</span></p>
         </div>
       </div>
       <div class="wplay"><div class="play-btn"></div></div>
@@ -997,7 +1022,7 @@ footer {
         <div class="wtag"><span class="ru">Экспериментальный моушн</span><span class="en">Experimental Motion</span></div>
         <div>
           <div class="wt"><span class="ru">Вирусный трибьют</span><span class="en">Viral Tribute</span></div>
-          <p class="wdesc"><span class="ru">Три арт-видео вдохновлённых эстетикой культовых метал-банд - сотни тысяч органических просмотров</span><span class="en">Three art videos inspired by iconic metal bands - hundreds of thousands of organic views</span></p>
+          <p class="wdesc"><span class="ru">Три арт-видео в эстетике культовых метал-групп - 100K+ просмотров без рекламы</span><span class="en">Three art videos inspired by iconic metal bands - 100K+ organic views</span></p>
         </div>
       </div>
       <div class="wplay"><div class="play-btn"></div></div>
@@ -1020,45 +1045,37 @@ footer {
       <div class="svc-tag">// Concert Visuals</div>
       <div class="svc-h ru">Концертные<br>визуалы</div>
       <div class="svc-h en">Concert<br>Visuals</div>
-      <p class="svc-p ru">Разработка кастомного сценического шоу под твой треклист. Нарезка бесшовных лупов и генеративной графики в Resolume. Готовый визуальный ряд, с которым группа может уверенно катать в туры целый год.</p>
-      <p class="svc-p en">Custom stage show built around your setlist. Seamless loops and generative graphics in Resolume. A complete visual package the band can tour with all year.</p>
+      <p class="svc-p ru">Шоу под твой сет-лист: бесшовные лупы и генеративная графика в Resolume, с которыми можно ехать в тур.</p>
+      <p class="svc-p en">A show built around your setlist: seamless loops and generative graphics in Resolume, ready to tour.</p>
     </div>
     <div class="svc-card rv" onclick="openSvcSheet(this)">
       <div class="svc-n">02</div>
-      <div class="svc-tag">// Stories & Promos</div>
-      <div class="svc-h ru">Сторис<br>и анонсы</div>
-      <div class="svc-h en">Stories<br>& Promos</div>
-      <p class="svc-p ru">Оперативная графика для продвижения гигов. Афиши, тизеры и паки ситуативного промо («Осталось 2 дня» / «Концерт сегодня»). Инструмент для максимальной мобилизации локального комьюнити в финальные дни.</p>
-      <p class="svc-p en">Fast-turnaround graphics for show promotion. Posters, teasers and situational promo packs ("2 days left" / "Tonight"). Maximum audience mobilisation in the final stretch.</p>
+      <div class="svc-tag">// Concert Promo</div>
+      <div class="svc-h ru">Промо<br>концертов</div>
+      <div class="svc-h en">Concert<br>Promo</div>
+      <p class="svc-p ru">Тизеры, афиши и отсчёт «2 дня / Сегодня» - от старта продаж до последнего билета.</p>
+      <p class="svc-p en">Teasers, posters and "2 days / Tonight" countdowns - from presale to the last ticket.</p>
     </div>
     <div class="svc-card rv" onclick="openSvcSheet(this)">
       <div class="svc-n">03</div>
       <div class="svc-tag">// Lyric Video & Snippets</div>
       <div class="svc-h ru">Лирик-видео<br>и сниппеты</div>
       <div class="svc-h en">Lyric Video<br>& Snippets</div>
-      <p class="svc-p ru">Пакеты динамических роликов в Reels/Shorts формат под релиз сингла или альбома. Живая, злая типографика и кастомный моушн, которые продвигают твою музыку в алгоритмах соцсетей.</p>
-      <p class="svc-p en">Dynamic reel/shorts packs for single or album releases. Aggressive typography and custom motion that push your music through social algorithms.</p>
+      <p class="svc-p ru">Reels и Shorts под релиз сингла или альбома: злая типографика и моушн, которые цепляют в ленте.</p>
+      <p class="svc-p en">Reels and Shorts for a single or album: aggressive type and motion that stop the scroll.</p>
     </div>
     <div class="svc-card rv" onclick="openSvcSheet(this)">
       <div class="svc-n">04</div>
-      <div class="svc-tag">// Concert Promo</div>
-      <div class="svc-h ru">Промо<br>концерта</div>
-      <div class="svc-h en">Concert<br>Promo</div>
-      <p class="svc-p ru">Агрессивные рекламные креативы и тизеры для запуска предпродаж фестивалей и сольников. Бьющий по глазам визуал, который обеспечивает высокий CTR и дожимает продажи билетов сомневающимся.</p>
-      <p class="svc-p en">Hard-hitting ad creatives and teasers to launch presales for festivals and headline shows. Eye-grabbing visuals that maximise CTR and convert the undecided.</p>
-    </div>
-    <div class="svc-card rv" onclick="openSvcSheet(this)">
-      <div class="svc-n">05</div>
       <div class="svc-tag">// Cover Animation</div>
       <div class="svc-h ru">Анимация<br>обложки</div>
       <div class="svc-h en">Cover<br>Animation</div>
-      <p class="svc-p ru">Оживление арта твоего альбома для стримингов (Yandex Music, Apple Music, Spotify) и бэкграундов на YouTube. Перевод статичного мерча и графики релиза в живой цифровой формат.</p>
-      <p class="svc-p en">Bringing your album art to life for streaming platforms (Yandex Music, Apple Music, Spotify) and YouTube backgrounds. Turning static merch and release graphics into living digital format.</p>
+      <p class="svc-p ru">Живая обложка альбома для Яндекс Музыки, Apple Music, Spotify и фонов на YouTube.</p>
+      <p class="svc-p en">Animated album art for Yandex Music, Apple Music, Spotify and YouTube backgrounds.</p>
     </div>
     <div class="svc-card svc-cta rv">
       <div class="svc-tag">// Contact</div>
-      <div class="svc-h ru" style="font-size:28px; line-height:1.15; margin-bottom:20px;">Нужен<br>другой<br>формат?</div>
-      <div class="svc-h en" style="font-size:28px; line-height:1.15; margin-bottom:20px;">Need a<br>custom<br>format?</div>
+      <div class="svc-h ru" style="font-size:28px; line-height:1.15; margin-bottom:20px;">Нужен другой формат?</div>
+      <div class="svc-h en" style="font-size:28px; line-height:1.15; margin-bottom:20px;">Need a custom format?</div>
       <a href="#contact" class="btn-red" style="font-size:10px; padding:11px 24px; display:inline-block;">
         <span class="ru">Обсудить</span>
         <span class="en">Let's talk</span>
@@ -1114,32 +1131,28 @@ footer {
         <h2 class="sec-title">Ovod Visuals</h2>
       </div>
       <p class="about-p lead rv">
-        <span class="ru">Мы не делаем стерильную корпоративную рекламу. OVOD Visuals - это независимый визуальный продакшн, созданный для музыкантов, которые ценят мощный звук, живую энергетику и сильную подачу.</span>
-        <span class="en">We don't make sterile corporate ads. OVOD Visuals is an independent visual production studio built for musicians who value powerful sound, raw energy and strong delivery.</span>
+        <span class="ru">Мы не делаем стерильную корпоративную рекламу. OVOD Visuals - независимый визуальный продакшн для тяжёлой музыки.</span>
+        <span class="en">We don't make sterile corporate ads. OVOD Visuals is an independent visual studio for heavy music.</span>
       </p>
       <p class="about-p rv">
-        <span class="ru">Мы переводим драйв живых выступлений и характер каждого трека в цифровой формат. От масштабных концертных шоу для экранов до промо-роликов под релизы - каждый кадр собирается вручную под конкретный ритм, гитарный кач и настроение банды. Мы понимаем культуру живой музыки изнутри.</span>
-        <span class="en">We translate the drive of live performances and the character of every track into digital format. From large-scale concert screen shows to release promos - every frame is handcrafted to match the specific rhythm, guitar weight and mood of the band. We understand live music culture from the inside.</span>
+        <span class="ru">От концертных экранов до промо под релизы - каждый кадр собираем вручную под ритм, гитарный кач и настроение группы. Живую музыку знаем изнутри.</span>
+        <span class="en">From concert screens to release promos - every frame is handcrafted to the rhythm, guitar weight and mood of the band. We know live music from the inside.</span>
       </p>
       <div class="stats rv">
         <div class="stat">
           <div class="stat-n">35+<span class="stat-unit"><span class="ru"> МИН</span><span class="en"> MIN</span></span></div>
-          <div class="stat-desc"><span class="ru">// непрерывного генеративного лайва в Resolume под твой сет.</span><span class="en">// of continuous generative live visuals in Resolume for your set.</span></div>
+          <div class="stat-desc"><span class="ru">// генеративного лайва в Resolume под твой сет</span><span class="en">// of generative live visuals in Resolume for your set</span></div>
         </div>
         <div class="stat">
-          <div class="stat-n">100К+</div>
-          <div class="stat-desc"><span class="ru">// органических просмотров арт-видео в соцсетях.</span><span class="en">// organic views on art videos across social media.</span></div>
-        </div>
-        <div class="stat">
-          <div class="stat-n">100%</div>
-          <div class="stat-desc"><span class="ru">// мяса, глитча и чистой атмосферы андеграунда.</span><span class="en">// raw energy, glitch and pure underground atmosphere.</span></div>
+          <div class="stat-n">100K+</div>
+          <div class="stat-desc"><span class="ru">// органических просмотров арт-видео</span><span class="en">// organic views on art videos</span></div>
         </div>
       </div>
     </div>
     <div class="about-vis rv">
       <div class="abox">
         <div class="abox-inner">
-          <img class="abox-logo" src="Logo2.png" alt="">
+          <img class="abox-logo" src="Logo2.webp" alt="">
           <div class="abox-text">Ovod<br>Visuals</div>
         </div>
         <div class="abox-line"></div>
@@ -1274,132 +1287,133 @@ const obs = new IntersectionObserver((entries) => {
     }
   });
 }, { threshold: 0.08 });
-document.querySelectorAll('.rv').forEach(el => obs.observe(el));
+document.querySelectorAll('#hero .rv').forEach((el, i) => setTimeout(() => el.classList.add('on'), 50 + i * 80));
+document.querySelectorAll('.rv:not(#hero .rv)').forEach(el => obs.observe(el));
 
 // ── Project data ──
 const PROJECTS = [
   {
     id: 1, tag: 'Концертный виджеинг', title: 'LIVE VISUALS',
-    brief: '35 минут живого генеративного контента, упакованные в минутный концентрат чистого драйва.',
+    brief: '35 минут живого генеративного визуала - в минутном шоуриле.',
     videos: [{ label: '01 - Шоурил', src: 'Video/0510_Crust2.mp4' }],
-    task: 'Создать масштабное, плотное и разнообразное визуальное сопровождение, способное удерживать внимание аудитории на протяжении всего концерта.',
-    done: 'Разработан кастомный 35-минутный визуальный сет в Resolume Arena. Создана многослойная генеративная графика, динамические глитчи, атмосферные текстуры и мрачные абстрактные лупы, синхронизированные с живым темпом музыки.',
-    result: 'Монументальное live-шоу, полностью закрывающее потребность группы в уникальном сценическом визуале под весь сет-лист.',
+    task: 'Визуал на весь концерт, который держит зал от первой до последней песни.',
+    done: 'Кастомный 35-минутный сет в Resolume Arena: генеративная графика, глитчи и мрачные лупы под живой темп.',
+    result: 'Свой сценический визуал на весь сет-лист группы.',
     en: {
       tag: 'Concert VJ',
-      brief: '35 minutes of live generative content - packed into a concentrated blast of pure drive.',
-      task: 'Build a large-scale, dense and varied visual show capable of holding the audience\'s attention for the entire concert.',
-      done: 'Developed a custom 35-minute visual set in Resolume Arena. Multi-layered generative graphics, dynamic glitches, atmospheric textures and dark abstract loops - all synchronised to the live tempo of the music.',
-      result: 'A monumental live show that fully delivers the band\'s unique stage visual across their entire setlist.'
+      brief: '35 minutes of live generative visuals, cut into a one-minute showreel.',
+      task: 'Visuals for the whole show that hold the room from the first song to the last.',
+      done: 'A custom 35-minute set in Resolume Arena: generative graphics, glitches and dark loops locked to the live tempo.',
+      result: 'The band\'s own stage visuals for the entire setlist.'
     }
   },
   {
     id: 2, tag: 'Промо / Vinyl', title: 'VINYL DROP',
-    brief: 'Моушн-видео для анонса и запуска предзаказов физических релизов.',
+    brief: 'Моушн-видео под старт предзаказа винила.',
     videos: [{ label: '01 - Vinyl Drop', src: 'Video/Tsygun_9x16_2.mp4' }],
-    task: 'Презентовать виниловое издание альбома так, чтобы стимулировать фан-базу к мгновенному оформлению предзаказа.',
-    done: 'Создана моушн-анимация вращения пластинки и элементов оформления конверта. Акцент на детализацию мерча, фактуру и атмосферу релиза в синергии со звуковым рядом.',
-    result: 'Эффективный триггер для соцсетей, переводящий прослушивания стримингов в продажи физических копий.',
+    task: 'Показать винил так, чтобы фанаты сразу оформили предзаказ.',
+    done: 'Анимация вращающейся пластинки и конверта - фактура и детали мерча под звук релиза.',
+    result: 'Ролик для соцсетей, который превращает прослушивания в продажи пластинок.',
     en: {
       tag: 'Promo / Vinyl',
-      brief: 'Motion video for announcing and launching pre-orders for a physical release.',
-      task: 'Present the vinyl edition of the album in a way that drives the fanbase to pre-order instantly.',
-      done: 'Created a motion animation of a spinning record with animated cover artwork. Focused on merch detail, texture and the atmosphere of the release in sync with the audio.',
-      result: 'An effective social trigger converting streaming plays into physical copy sales.'
+      brief: 'Motion video for a vinyl pre-order launch.',
+      task: 'Show off the vinyl so fans pre-order on the spot.',
+      done: 'Animated spinning record and sleeve - texture and merch detail set to the release audio.',
+      result: 'A social clip that turns streams into record sales.'
     }
   },
   {
     id: 3, tag: 'Фестиваль / Визуал', title: 'КОСТРЫ: ВИЗУАЛ',
-    brief: 'Комплексный массив видеоконтента для трансляции на главных экранах масштабного фестиваля.',
+    brief: 'Видеоконтент для главных экранов большого фестиваля.',
     videos: [
       { label: '01 - Главный экран', src: 'Video/Kostri2.mp4' },
       { label: '02 - Сет-лупы', src: 'Video/screen02.mp4' },
       { label: '03 - Internal Damage', src: 'Video/Internal_Damage.mp4' }
     ],
-    task: 'Разработать масштабную визуальную экосистему для фестивальной сцены, поддерживающую общую концепцию и эстетику события.',
-    done: 'Сгенерирован и смонтирован большой объём кастомных видеоматериалов и бесшовных лупов - динамические текстуры, пламя и оккультный визуал. Видео адаптировано под конфигурацию сценических экранов для бесперебойной трансляции.',
-    result: 'Полное визуальное погружение зрителей и готовый бэкграунд для выступлений десятков групп в течение всего фестиваля.',
+    task: 'Визуал для сцены в стилистике фестиваля.',
+    done: 'Бесшовные лупы - огонь, текстуры, оккультный визуал - под конфигурацию сценических экранов.',
+    result: 'Фон для десятков групп на протяжении всего фестиваля.',
     en: {
       tag: 'Festival / Visuals',
-      brief: 'A full suite of video content for broadcast on the main screens of a large-scale festival.',
-      task: 'Develop a large-scale visual ecosystem for the festival stage that supports the overall concept and aesthetic of the event.',
-      done: 'Generated and edited a large volume of custom video materials and seamless loops - dynamic textures, fire and occult visuals. Adapted to the stage screen configuration for continuous uninterrupted playback.',
-      result: 'Complete visual immersion for the audience and a ready-made backdrop for dozens of bands performing throughout the entire festival.'
+      brief: 'Video content for a large festival\'s main screens.',
+      task: 'Stage visuals in the festival\'s own style.',
+      done: 'Seamless loops - fire, textures, occult imagery - fitted to the stage screen layout.',
+      result: 'A backdrop for dozens of bands across the whole festival.'
     }
   },
   {
     id: 4, tag: 'Концертное промо', title: 'COUNTDOWN',
-    brief: 'Ситуативный пак видео-анонсов для создания эффекта FOMO и финального пуша билетов.',
+    brief: 'Серия анонсов «2 дня» → «Завтра» → «Сегодня».',
     videos: [
       { label: '01 - 2 дня', src: 'Video/2days.mp4' },
       { label: '02 - Завтра', src: 'Video/tomorrow2.mp4' },
       { label: '03 - Сегодня', src: 'Video/today.mp4' }
     ],
-    task: 'Дожать продажи билетов в последние дни перед концертом, активизировав сомневающуюся аудиторию.',
-    done: 'Разработана серия динамичных, бьющих по глазам роликов с жёстким таймлайном: «Осталось 2 дня» → «Концерт завтра» → «Концерт сегодня».',
-    result: 'Максимальная мобилизация локального комьюнити и финальный всплеск продаж билетов перед открытием дверей клуба.',
+    task: 'Дожать продажи билетов в последние дни перед концертом.',
+    done: 'Три коротких ролика с жёстким отсчётом до концерта.',
+    result: 'Финальный всплеск продаж перед открытием дверей.',
     en: {
       tag: 'Concert Promo',
-      brief: 'A situational pack of video announcements built to create FOMO and deliver the final ticket push.',
-      task: 'Drive ticket sales in the final days before the show by activating the undecided audience.',
-      done: 'Developed a series of dynamic, hard-hitting clips on a tight timeline: "2 days left" → "Concert tomorrow" → "Concert today".',
-      result: 'Maximum local community mobilisation and a final surge in ticket sales right before the venue doors open.'
+      brief: 'An announcement series: "2 days" → "Tomorrow" → "Tonight".',
+      task: 'Push ticket sales in the final days before the show.',
+      done: 'Three short clips counting down hard to the show.',
+      result: 'A last-minute spike in sales before doors open.'
     }
   },
   {
     id: 5, tag: 'Фестиваль / Анонс', title: 'КОСТРЫ: АНОНС',
-    brief: 'Главное тизер-видео для запуска масштабной рекламной кампании фестиваля.',
+    brief: 'Главный тизер рекламной кампании фестиваля.',
     videos: [{ label: '01 - Анонс', src: 'Video/916_all.mp4' }],
-    task: 'Создать цепляющий и интригующий рекламный креатив для привлечения целевой аудитории и старта продаж билетов на фест.',
-    done: 'Агрессивный монтаж, плотная работа со шрифтами и айдентикой фестиваля «КОСТРЫ». Визуальный ряд собран так, чтобы мгновенно считывался стиль и масштаб грядущего события.',
-    result: 'Бронебойный креатив для промо-кампании, обеспечивший высокий CTR и узнаваемость бренда фестиваля со старта анонса.',
+    task: 'Цепляющий креатив под старт продаж билетов.',
+    done: 'Агрессивный монтаж, шрифты и айдентика «Костров» - стиль и масштаб считываются с первых секунд.',
+    result: 'Высокий CTR и узнаваемость фестиваля с первого дня анонса.',
     en: {
       tag: 'Festival / Announcement',
-      brief: 'The key teaser video to kick off the festival\'s full-scale advertising campaign.',
-      task: 'Create a gripping and intriguing ad creative to attract the target audience and launch festival ticket sales.',
-      done: 'Aggressive editing with dense typography and the KOSTRY festival identity. The visual sequence is built to instantly communicate the style and scale of the upcoming event.',
-      result: 'A bulletproof promo creative delivering high CTR and strong brand recognition for the festival from day one.'
+      brief: 'The lead teaser for the festival\'s ad campaign.',
+      task: 'A hook-heavy creative to launch ticket sales.',
+      done: 'Aggressive editing, type and the KOSTRY identity - style and scale read in seconds.',
+      result: 'High CTR and instant festival recognition from day one.'
     }
   },
   {
     id: 6, tag: 'Экспериментальный моушн', title: 'ВИРУСНЫЙ ТРИБЬЮТ',
-    brief: 'Визуальные трибьюты любимым группам, собравшие сотни тысяч просмотров в соцсетях.',
+    brief: 'Арт-трибьюты любимым группам - сотни тысяч просмотров.',
     videos: [
       { label: '01 - UFO', src: 'Video/inst/ufo.mp4' },
       { label: '02 - Amps', src: 'Video/inst/amps.mp4' },
       { label: '03 - Skulls', src: 'Video/inst/skulls.mp4' }
     ],
-    task: 'Эксперименты с формой, стилем и чистым вдохновением без коммерческих рамок заказчика.',
-    done: 'Создана серия из 3-х атмосферных видеороликов, вдохновлённых эстетикой культовых метал-банд. Использованы нестандартные техники композитинга и анимации.',
-    result: 'Вирусный эффект в соцсетях. Ролик KYUSS x Amps набрал 108 тыс. просмотров, 5.4 тыс. лайков и 580 сохранений - чисто органически, без продвижения. Попадание в алгоритмы рекомендаций с первых часов.',
-    proof: 'scr01.png',
+    task: 'Свободные эксперименты с формой и стилем, без заказчика.',
+    done: 'Три ролика в эстетике культовых метал-групп, с нестандартным композитингом.',
+    result: 'KYUSS x Amps: 108 тыс. просмотров, 5,4 тыс. лайков, 580 сохранений - без рекламы.',
+    proof: 'scr01.webp',
     en: {
       tag: 'Experimental Motion',
       title: 'VIRAL TRIBUTE',
-      brief: 'Visual tributes to favourite bands that racked up hundreds of thousands of views on social media.',
-      task: 'Experiments in form, style and pure inspiration - no commercial brief, no constraints.',
-      done: 'Created a series of 3 atmospheric videos inspired by the aesthetics of iconic metal bands. Non-standard compositing and animation techniques throughout.',
-      result: 'Viral performance on social media. The KYUSS x Amps video hit 108K views, 5.4K likes and 580 saves - purely organic, zero paid promotion. Caught the recommendation algorithm within the first hours.'
+      brief: 'Art tributes to favourite bands - hundreds of thousands of views.',
+      task: 'Free experiments in form and style, no client.',
+      done: 'Three videos in the aesthetic of iconic metal bands, with unconventional compositing.',
+      result: 'KYUSS x Amps: 108K views, 5.4K likes, 580 saves - zero paid promo.'
     }
   },
   {
     id: 7, tag: 'Lyric Promo / Синглы', title: 'LYRIC PROMO SERIES',
-    brief: 'Серия из 4 динамичных вертикальных видео с агрессивной кинетической типографикой под релиз сингла.',
+    brief: '4 вертикальных ролика с кинетической типографикой под релиз сингла.',
     videos: [
       { label: '01 - Сниппет', src: 'Video/Imgvn/03.mp4' },
       { label: '02 - Сниппет', src: 'Video/Imgvn/02.mp4' },
       { label: '03 - Сниппет', src: 'Video/Imgvn/04.mp4' },
       { label: '04 - Сниппет', src: 'Video/Imgvn/01.mp4' }
     ],
-    task: 'Создать серию визуальных триггеров для соцсетей (Reels/Shorts/TikTok), которые заставят аудиторию вслушаться в текст и дождаться выхода сингла.',
-    done: 'Разработаны 4 уникальных видео-сниппета с агрессивной кинетической типографикой. Каждое слово синхронизировано с ритмическим рисунком барабанов и гитарным качем. Использованы авторские грязные текстуры, глитч-эффекты и цветокоррекция, отражающая концепцию релиза.',
-    result: 'Максимальное вовлечение фан-базы на этапе пресейва. Видео получили высокий уровень сохранений и репостов, обеспечив органический охват и приток новых слушателей к моменту старта стримингов.',
+    task: 'Заставить вслушаться в текст и ждать релиз.',
+    done: 'Каждое слово - в такт барабанам и гитарам; грязные текстуры, глитч и цвет под концепцию релиза.',
+    result: 'Много сохранений и репостов на пресейве, органический охват к старту релиза.',
     en: {
       tag: 'Lyric Promo / Singles',
-      brief: 'A series of 4 dynamic vertical videos with aggressive kinetic typography for a single release.',
-      task: 'Create a set of visual triggers for social media (Reels/Shorts/TikTok) that hook the audience into the lyrics and build anticipation for the single drop.',
-      done: 'Developed 4 unique video snippets with aggressive kinetic typography. Every word synchronised to the drum pattern and guitar drive. Custom dirty textures, glitch effects and colour grading reflecting the concept of the release.',
-      result: 'Maximum fan engagement at the pre-save stage. High save and repost rates delivered organic reach and new listeners ahead of streaming launch.'
+      brief: '4 vertical videos with kinetic typography for a single release.',
+      task: 'Make people listen to the lyrics and wait for the drop.',
+      done: 'Every word hits on the drums and guitars; dirty textures, glitch and grading to match the release.',
+      result: 'High saves and reposts during pre-save, organic reach by release day.'
     }
   }
 ];
@@ -1415,7 +1429,7 @@ function switchToVideo(idx) {
   video.src = _mVideos[idx].src; video.play();
   vidlist.querySelectorAll('.wvid-btn').forEach((b, i) => b.classList.toggle('active', i === idx));
   dots.querySelectorAll('.wdot').forEach((d, i) => d.classList.toggle('active', i === idx));
-  vidlist.classList.remove('hinting');
+  vidlist.classList.add('explored');
 }
 
 function openModal(pid) {
@@ -1443,6 +1457,7 @@ function openModal(pid) {
   const vidlist = document.getElementById('wvidlist');
   const dots    = document.getElementById('wdots');
   vidlist.innerHTML = ''; dots.innerHTML = '';
+  vidlist.classList.remove('explored');
 
   if (p.videos.length > 1) {
     vidlist.classList.add('has-multi');
@@ -1452,6 +1467,7 @@ function openModal(pid) {
       const btn = document.createElement('button');
       btn.className = 'wvid-btn' + (i === 0 ? ' active' : '');
       btn.textContent = v.label;
+      btn.style.setProperty('--i', i);
       btn.onclick = () => switchToVideo(i);
       vidlist.appendChild(btn);
       // dot
@@ -1461,10 +1477,6 @@ function openModal(pid) {
       dot.onclick = () => switchToVideo(i);
       dots.appendChild(dot);
     });
-    setTimeout(() => {
-      vidlist.classList.add('hinting');
-      setTimeout(() => vidlist.classList.remove('hinting'), 1900);
-    }, 1800);
   } else {
     vidlist.classList.remove('has-multi');
     dots.classList.remove('has-multi');
